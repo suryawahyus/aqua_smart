@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Hardware Calibration - Aquaculture Command</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface-container-highest": "#d3e4fe",
+                      "outline-variant": "#c1c7d0",
+                      "secondary-container": "#78f6f5",
+                      "on-primary-container": "#89baeb",
+                      "inverse-surface": "#213145",
+                      "inverse-on-surface": "#eaf1ff",
+                      "tertiary-fixed-dim": "#feb875",
+                      "primary": "#003354",
+                      "on-surface": "#0b1c30",
+                      "error": "#ba1a1a",
+                      "on-tertiary": "#ffffff",
+                      "on-primary-fixed-variant": "#0b4a75",
+                      "surface": "#f8f9ff",
+                      "surface-variant": "#d3e4fe",
+                      "on-surface-variant": "#42474e",
+                      "on-background": "#0b1c30",
+                      "on-error-container": "#93000a",
+                      "outline": "#72777f",
+                      "error-container": "#ffdad6",
+                      "tertiary-container": "#6a3b00",
+                      "surface-container-low": "#eff4ff",
+                      "primary-fixed-dim": "#9acbfd",
+                      "on-error": "#ffffff",
+                      "on-secondary": "#ffffff",
+                      "surface-container": "#e5eeff",
+                      "on-secondary-fixed": "#002020",
+                      "on-primary": "#ffffff",
+                      "surface-bright": "#f8f9ff",
+                      "inverse-primary": "#9acbfd",
+                      "surface-container-lowest": "#ffffff",
+                      "tertiary-fixed": "#ffdcbf",
+                      "secondary-fixed": "#78f6f5",
+                      "on-tertiary-fixed-variant": "#6a3b00",
+                      "surface-container-high": "#dce9ff",
+                      "on-tertiary-container": "#eaa765",
+                      "surface-tint": "#2e628e",
+                      "background": "#f8f9ff",
+                      "on-secondary-container": "#007070",
+                      "primary-container": "#0b4a75",
+                      "on-tertiary-fixed": "#2d1600",
+                      "secondary": "#006a6a",
+                      "tertiary": "#4a2800",
+                      "on-primary-fixed": "#001d33",
+                      "on-secondary-fixed-variant": "#004f50",
+                      "surface-dim": "#cbdbf5",
+                      "secondary-fixed-dim": "#58d9d9",
+                      "primary-fixed": "#cfe5ff"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "xs": "8px",
+                      "lg": "24px",
+                      "xl": "32px",
+                      "md": "16px",
+                      "card-gap": "16px",
+                      "container-padding": "20px",
+                      "sm": "12px",
+                      "base": "4px"
+              },
+              "fontFamily": {
+                      "label-md": [
+                              "Inter"
+                      ],
+                      "body-sm": [
+                              "Inter"
+                      ],
+                      "data-display": [
+                              "Inter"
+                      ],
+                      "body-md": [
+                              "Inter"
+                      ],
+                      "headline-md": [
+                              "Inter"
+                      ],
+                      "headline-sm": [
+                              "Inter"
+                      ],
+                      "headline-lg": [
+                              "Inter"
+                      ],
+                      "body-lg": [
+                              "Inter"
+                      ]
+              },
+              "fontSize": {
+                      "label-md": [
+                              "12px",
+                              {
+                                      "lineHeight": "16px",
+                                      "letterSpacing": "0.05em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-sm": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "data-display": [
+                              "36px",
+                              {
+                                      "lineHeight": "44px",
+                                      "letterSpacing": "-0.03em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-md": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "letterSpacing": "-0.01em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-sm": [
+                              "20px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-lg": [
+                              "32px",
+                              {
+                                      "lineHeight": "40px",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "body-lg": [
+                              "18px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "400"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+      </script>
+<style>
+        .material-symbols-outlined {
+          font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            background-color: #F8FAFC;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface font-sans text-on-surface antialiased pt-16 pb-24 min-h-screen flex flex-col">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-surface/90 backdrop-blur-md border-b border-outline-variant shadow-sm flex justify-between items-center px-container-padding h-16 w-full">
+<div class="flex items-center gap-xs">
+<div class="w-8 h-8 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center overflow-hidden">
+<span class="material-symbols-outlined text-sm" data-icon="person">person</span>
+</div>
+</div>
+<div class="font-headline-sm font-bold text-primary tracking-tight">
+            Aquaculture Command
+        </div>
+<button aria-label="Notifications" class="text-primary hover:bg-surface-container-high transition-colors rounded-full p-1">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+</header>
+<main class="flex-1 w-full max-w-3xl mx-auto px-container-padding pt-lg pb-xl space-y-lg">
+<!-- Header Section -->
+<div class="flex items-center justify-between">
+<div>
+<h1 class="font-headline-md text-headline-md text-on-surface">Hardware Calibration</h1>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Manage and align your aquatic sensors.</p>
+</div>
+<button class="bg-primary text-on-primary px-4 py-2 rounded-lg font-label-md text-label-md flex items-center gap-xs shadow-md hover:bg-primary-fixed-variant transition-colors">
+<span class="material-symbols-outlined text-[18px]">add</span>
+                Add Hardware
+            </button>
+</div>
+<!-- Devices List -->
+<div class="space-y-card-gap">
+<!-- pH Sensor Card -->
+<div class="bg-surface-container-lowest rounded-xl shadow-[0_4px_12px_rgba(11,74,117,0.05)] border border-outline-variant/50 p-md flex flex-col gap-sm relative overflow-hidden group">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-error"></div>
+<div class="flex justify-between items-start">
+<div class="flex items-center gap-sm">
+<div class="w-10 h-10 rounded-lg bg-error-container text-on-error-container flex items-center justify-center">
+<span class="material-symbols-outlined">science</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">pH Sensor Main Basin</h3>
+<div class="flex items-center gap-xs mt-0.5">
+<span class="w-2 h-2 rounded-full bg-error"></span>
+<span class="font-body-sm text-body-sm text-error font-medium">Needs Calibration</span>
+</div>
+</div>
+</div>
+<button class="bg-error text-on-error px-3 py-1.5 rounded text-label-md font-label-md hover:bg-error/90 transition-colors">
+                        Calibrate Now
+                    </button>
+</div>
+<div class="flex justify-between items-end mt-2 pt-3 border-t border-outline-variant/30">
+<div class="flex gap-4">
+<div>
+<p class="font-label-md text-label-md text-outline">CURRENT READING</p>
+<p class="font-headline-md text-headline-md text-on-surface">7.4 <span class="text-body-sm font-normal text-on-surface-variant">pH</span></p>
+</div>
+<div>
+<p class="font-label-md text-label-md text-outline">LAST CALIBRATED</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">14 days ago</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline">bluetooth_connected</span>
+</div>
+</div>
+<!-- Temperature Sensor Card -->
+<div class="bg-surface-container-lowest rounded-xl shadow-[0_4px_12px_rgba(11,74,117,0.05)] border border-outline-variant/50 p-md flex flex-col gap-sm relative overflow-hidden group">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-secondary"></div>
+<div class="flex justify-between items-start">
+<div class="flex items-center gap-sm">
+<div class="w-10 h-10 rounded-lg bg-secondary-container text-on-secondary-container flex items-center justify-center">
+<span class="material-symbols-outlined">device_thermostat</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Temp Probe Alpha</h3>
+<div class="flex items-center gap-xs mt-0.5">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Connected &amp; Calibrated</span>
+</div>
+</div>
+</div>
+<button class="text-primary px-3 py-1.5 rounded text-label-md font-label-md border border-primary hover:bg-primary-container/10 transition-colors">
+                        Recalibrate
+                    </button>
+</div>
+<div class="flex justify-between items-end mt-2 pt-3 border-t border-outline-variant/30">
+<div class="flex gap-4">
+<div>
+<p class="font-label-md text-label-md text-outline">CURRENT READING</p>
+<p class="font-headline-md text-headline-md text-on-surface">22.4 <span class="text-body-sm font-normal text-on-surface-variant">°C</span></p>
+</div>
+<div>
+<p class="font-label-md text-label-md text-outline">LAST CALIBRATED</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">2 days ago</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline">wifi</span>
+</div>
+</div>
+<!-- Water Level Sensor Card -->
+<div class="bg-surface-container-lowest rounded-xl shadow-[0_4px_12px_rgba(11,74,117,0.05)] border border-outline-variant/50 p-md flex flex-col gap-sm relative overflow-hidden group">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-secondary"></div>
+<div class="flex justify-between items-start">
+<div class="flex items-center gap-sm">
+<div class="w-10 h-10 rounded-lg bg-surface-variant text-on-surface flex items-center justify-center">
+<span class="material-symbols-outlined">water</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Depth Sensor Beta</h3>
+<div class="flex items-center gap-xs mt-0.5">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Connected &amp; Calibrated</span>
+</div>
+</div>
+</div>
+<button class="text-primary px-3 py-1.5 rounded text-label-md font-label-md border border-primary hover:bg-primary-container/10 transition-colors">
+                        Zero
+                    </button>
+</div>
+<div class="flex justify-between items-end mt-2 pt-3 border-t border-outline-variant/30">
+<div class="flex gap-4">
+<div>
+<p class="font-label-md text-label-md text-outline">CURRENT READING</p>
+<p class="font-headline-md text-headline-md text-on-surface">1.8 <span class="text-body-sm font-normal text-on-surface-variant">m</span></p>
+</div>
+<div>
+<p class="font-label-md text-label-md text-outline">LAST CALIBRATED</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">30 days ago</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline">wifi</span>
+</div>
+</div>
+<!-- Disconnected Auto Feeder Card -->
+<div class="bg-surface-container-low rounded-xl shadow-[0_4px_12px_rgba(11,74,117,0.02)] border border-outline-variant/30 p-md flex flex-col gap-sm relative overflow-hidden opacity-75 grayscale-[20%]">
+<div class="absolute left-0 top-0 bottom-0 w-1 bg-outline"></div>
+<div class="flex justify-between items-start">
+<div class="flex items-center gap-sm">
+<div class="w-10 h-10 rounded-lg bg-surface-variant text-outline flex items-center justify-center">
+<span class="material-symbols-outlined">set_meal</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Feeder Unit 04</h3>
+<div class="flex items-center gap-xs mt-0.5">
+<span class="w-2 h-2 rounded-full bg-outline"></span>
+<span class="font-body-sm text-body-sm text-outline font-medium">Disconnected</span>
+</div>
+</div>
+</div>
+<button class="text-outline px-3 py-1.5 rounded text-label-md font-label-md border border-outline hover:bg-surface-variant/50 transition-colors">
+                        Troubleshoot
+                    </button>
+</div>
+<div class="flex justify-between items-end mt-2 pt-3 border-t border-outline-variant/30">
+<div class="flex gap-4">
+<div>
+<p class="font-label-md text-label-md text-outline">STATUS</p>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">No Signal</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline">bluetooth_disabled</span>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="md:hidden fixed bottom-0 w-full z-50 rounded-t-xl bg-surface shadow-[0_-4px_12px_rgba(11,74,117,0.05)] flex justify-around items-center px-xs pb-6 pt-3">
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-all px-4 py-1.5" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard" style="stroke-width: 24px;">dashboard</span>
+<span class="font-label-md text-label-md mt-1">Dashboard</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-all px-4 py-1.5" href="#">
+<span class="material-symbols-outlined" data-icon="water_ec" style="stroke-width: 24px;">water_ec</span>
+<span class="font-label-md text-label-md mt-1">Water</span>
+</a>
+<!-- Using Settings/Dashboard semantic intent for Calibration, highlighting Dashboard as primary intent fallback for this specialized view or treating it as a sub-view. For strict active state on 'Dashboard' -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-all px-4 py-1.5" href="#">
+<span class="material-symbols-outlined" data-icon="set_meal" style="stroke-width: 24px;">set_meal</span>
+<span class="font-label-md text-label-md mt-1">Feeder</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container rounded-xl px-4 py-1.5 scale-105 duration-300 ease-out" href="#">
+<span class="material-symbols-outlined" data-icon="notifications" style="stroke-width: 24px; font-variation-settings: 'FILL' 1;">notifications</span>
+<span class="font-label-md text-label-md mt-1">Alerts</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-all px-4 py-1.5" href="#">
+<span class="material-symbols-outlined" data-icon="query_stats" style="stroke-width: 24px;">query_stats</span>
+<span class="font-label-md text-label-md mt-1">Analytics</span>
+</a>
+</nav>
+<!-- Desktop Sidebar (Hidden on mobile, mock representation) -->
+<aside class="hidden md:flex flex-col fixed left-0 top-16 bottom-0 w-64 bg-surface border-r border-outline-variant/50 p-4">
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg mb-2" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg mb-2" href="#">
+<span class="material-symbols-outlined" data-icon="water_ec">water_ec</span>
+<span class="font-label-md text-label-md">Water</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 bg-secondary-container text-on-secondary-container rounded-lg mb-2 font-bold" href="#">
+<span class="material-symbols-outlined" data-icon="settings" style="font-variation-settings: 'FILL' 1;">settings</span>
+<span class="font-label-md text-label-md">Hardware</span>
+</a>
+</aside>
+</body></html>

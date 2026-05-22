@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-low": "#eff4ff",
+                        "surface-container-lowest": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "on-secondary-fixed": "#002020",
+                        "on-surface-variant": "#42474e",
+                        "tertiary-fixed-dim": "#feb875",
+                        "outline-variant": "#c1c7d0",
+                        "secondary-fixed": "#78f6f5",
+                        "primary-fixed": "#cfe5ff",
+                        "tertiary-fixed": "#ffdcbf",
+                        "primary-container": "#0b4a75",
+                        "error": "#ba1a1a",
+                        "on-background": "#0b1c30",
+                        "surface-container-high": "#dce9ff",
+                        "surface": "#f8f9ff",
+                        "on-secondary": "#ffffff",
+                        "surface-tint": "#2e628e",
+                        "secondary-fixed-dim": "#58d9d9",
+                        "on-tertiary-fixed": "#2d1600",
+                        "surface-container-highest": "#d3e4fe",
+                        "on-tertiary-fixed-variant": "#6a3b00",
+                        "inverse-surface": "#213145",
+                        "on-tertiary": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "surface-bright": "#f8f9ff",
+                        "tertiary": "#4a2800",
+                        "surface-dim": "#cbdbf5",
+                        "secondary-container": "#78f6f5",
+                        "on-primary-fixed": "#001d33",
+                        "background": "#f8f9ff",
+                        "secondary": "#006a6a",
+                        "primary": "#003354",
+                        "inverse-primary": "#9acbfd",
+                        "on-surface": "#0b1c30",
+                        "on-secondary-fixed-variant": "#004f50",
+                        "on-primary-container": "#89baeb",
+                        "on-primary-fixed-variant": "#0b4a75",
+                        "on-error": "#ffffff",
+                        "tertiary-container": "#6a3b00",
+                        "surface-container": "#e5eeff",
+                        "primary-fixed-dim": "#9acbfd",
+                        "on-secondary-container": "#007070",
+                        "on-primary": "#ffffff",
+                        "surface-variant": "#d3e4fe",
+                        "inverse-on-surface": "#eaf1ff",
+                        "outline": "#72777f",
+                        "on-tertiary-container": "#eaa765"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "card-gap": "16px",
+                        "xs": "8px",
+                        "xl": "32px",
+                        "sm": "12px",
+                        "lg": "24px",
+                        "container-padding": "20px",
+                        "base": "4px",
+                        "md": "16px"
+                    },
+                    "fontFamily": {
+                        "headline-sm": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "data-display": ["Inter"],
+                        "label-md": ["Inter"],
+                        "body-md": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "data-display": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.03em", "fontWeight": "700"}],
+                        "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8f9ff;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .custom-shadow {
+            box-shadow: 0 4px 12px rgba(11, 28, 48, 0.05);
+        }
+        .toggle-switch {
+            appearance: none;
+            width: 44px;
+            height: 24px;
+            background-color: #c1c7d0;
+            border-radius: 9999px;
+            position: relative;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        .toggle-switch:checked {
+            background-color: #006a6a;
+        }
+        .toggle-switch::before {
+            content: '';
+            position: absolute;
+            width: 18px;
+            height: 18px;
+            background-color: white;
+            border-radius: 50%;
+            top: 3px;
+            left: 3px;
+            transition: transform 0.2s;
+        }
+        .toggle-switch:checked::before {
+            transform: translateX(20px);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface">
+<!-- TopAppBar -->
+<header class="w-full top-0 sticky z-40 bg-surface border-b border-outline-variant flex items-center justify-between px-md h-16">
+<div class="flex items-center gap-md">
+<button class="active:scale-95 transition-transform text-primary">
+<span class="material-symbols-outlined" data-icon="arrow_back">arrow_back</span>
+</button>
+<h1 class="font-headline-sm text-headline-sm text-primary">System Settings</h1>
+</div>
+<button class="active:scale-95 transition-transform text-primary hover:bg-surface-container-high p-2 rounded-full transition-colors">
+<span class="material-symbols-outlined" data-icon="save">save</span>
+</button>
+</header>
+<main class="max-w-3xl mx-auto px-container-padding py-lg space-y-card-gap pb-32">
+<!-- User Profile Card -->
+<section class="bg-surface-container-lowest rounded-xl p-md custom-shadow flex items-center justify-between border border-outline-variant/30">
+<div class="flex items-center gap-md">
+<div class="w-16 h-16 rounded-full overflow-hidden border-2 border-secondary-fixed">
+<img alt="User Profile" class="w-full h-full object-cover" data-alt="A professional headshot of a fish farm manager, shot in soft natural daylight against a blurred background of aquatic facilities. The portrait is sharp and modern, featuring a man in his early 40s wearing technical outdoor gear. The image reflects the clean, technical, and vigilant brand personality of the Aquaculture Command app with a high-key, bright lighting aesthetic and professional corporate feel." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAWWDUqWuFt_fXZXZI8UJS_-UGo_oAt00j4iCtdvzrBuGOFjYDhshvr248GtFrTurqqukCNynKPkqwJIq2nKJokPJ1e5sJQDn3QbVWLKshOoeQ0fj5WZTDXrxshaBYcPNC6lF4z0bjtrURN9OpVC1dKy438eicfyIIcWM5uaqg6-Hy5LK3jT2eZeVKvLQKOc07Y2f9BnqH6TslJrSBqLd0YJy5ephNb5qsvQ4hKHNj7v5FnoKvWjjaGG2QJZ4PLvRHU06nx9xZU4HgV"/>
+</div>
+<div>
+<h2 class="font-headline-md text-headline-md text-on-surface">Anders Nielsen</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">anders.n@aquacorp.tech</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">+45 23 88 12 99</p>
+</div>
+</div>
+<button class="p-2 hover:bg-surface-container-high rounded-lg transition-colors text-primary active:scale-95 transition-transform">
+<span class="material-symbols-outlined" data-icon="edit">edit</span>
+</button>
+</section>
+<!-- Pond Management -->
+<section class="bg-surface-container-lowest rounded-xl p-md custom-shadow border border-outline-variant/30">
+<div class="flex items-center justify-between mb-md">
+<div>
+<h3 class="font-label-md text-label-md text-primary uppercase tracking-wider">Pond Management</h3>
+<div class="flex items-center gap-xs mt-xs">
+<span class="material-symbols-outlined text-secondary" data-icon="water_drop">water_drop</span>
+<p class="font-headline-sm text-headline-sm">6 Ponds Active</p>
+</div>
+</div>
+<button class="px-md py-sm bg-primary text-on-primary rounded-lg font-label-md text-label-md hover:opacity-90 active:scale-95 transition-all">
+                    ADD / EDIT PONDS
+                </button>
+</div>
+<div class="flex gap-xs overflow-x-auto pb-xs">
+<div class="px-sm py-xs bg-surface-container-low border border-outline-variant rounded-full font-body-sm text-body-sm whitespace-nowrap">Main Pond A</div>
+<div class="px-sm py-xs bg-surface-container-low border border-outline-variant rounded-full font-body-sm text-body-sm whitespace-nowrap">Nursery B</div>
+<div class="px-sm py-xs bg-surface-container-low border border-outline-variant rounded-full font-body-sm text-body-sm whitespace-nowrap">Quarantine 1</div>
+<div class="px-sm py-xs bg-surface-container-low border border-outline-variant rounded-full font-body-sm text-body-sm whitespace-nowrap">Grow-out 4</div>
+</div>
+</section>
+<!-- Notification Preferences -->
+<section class="bg-surface-container-lowest rounded-xl p-md custom-shadow border border-outline-variant/30 space-y-md">
+<h3 class="font-label-md text-label-md text-primary uppercase tracking-wider">Notification Preferences</h3>
+<div class="space-y-sm">
+<!-- Water Quality -->
+<div class="flex items-center justify-between py-xs border-b border-outline-variant/20">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="opacity">opacity</span>
+<div>
+<p class="font-body-md text-body-md text-on-surface">Water Quality</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Alerts for pH, O2, and Ammonia</p>
+</div>
+</div>
+<input checked="" class="toggle-switch" type="checkbox"/>
+</div>
+<!-- Aeration -->
+<div class="flex items-center justify-between py-xs border-b border-outline-variant/20">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="air">air</span>
+<div>
+<p class="font-body-md text-body-md text-on-surface">Aeration Status</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Pump and blower failures</p>
+</div>
+</div>
+<input checked="" class="toggle-switch" type="checkbox"/>
+</div>
+<!-- Feeding -->
+<div class="flex items-center justify-between py-xs border-b border-outline-variant/20">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="restaurant">restaurant</span>
+<div>
+<p class="font-body-md text-body-md text-on-surface">Feeding Alerts</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Low hopper levels &amp; completion</p>
+</div>
+</div>
+<input class="toggle-switch" type="checkbox"/>
+</div>
+</div>
+<div class="pt-sm space-y-sm">
+<p class="font-label-md text-label-md text-on-surface-variant">DELIVERY METHODS</p>
+<div class="flex gap-lg">
+<label class="flex items-center gap-xs cursor-pointer">
+<input checked="" class="rounded border-outline text-primary focus:ring-primary" type="checkbox"/>
+<span class="font-body-sm text-body-sm">Push Notifications</span>
+</label>
+<label class="flex items-center gap-xs cursor-pointer">
+<input class="rounded border-outline text-primary focus:ring-primary" type="checkbox"/>
+<span class="font-body-sm text-body-sm">Email Reports</span>
+</label>
+</div>
+</div>
+</section>
+<!-- Threshold Defaults & Connectivity -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-card-gap">
+<!-- Threshold Defaults -->
+<a class="bg-surface-container-lowest rounded-xl p-md custom-shadow border border-outline-variant/30 flex items-center justify-between hover:bg-surface-container-low transition-colors group" href="#">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-primary" data-icon="tune">tune</span>
+<div>
+<p class="font-body-md text-body-md text-on-surface font-semibold">Threshold Defaults</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Global sensor calibrations</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline group-hover:translate-x-1 transition-transform" data-icon="chevron_right">chevron_right</span>
+</a>
+<!-- Connectivity -->
+<button class="bg-surface-container-lowest rounded-xl p-md custom-shadow border border-outline-variant/30 flex flex-col items-start gap-sm hover:bg-surface-container-low transition-colors text-left active:scale-[0.98]">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-secondary" data-icon="bluetooth_connected">bluetooth_connected</span>
+<p class="font-body-md text-body-md text-on-surface font-semibold">Pair New Device</p>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">ESP32 Controller via Bluetooth/Wi-Fi</p>
+</button>
+</div>
+<!-- App Info & Logout -->
+<section class="flex flex-col items-center gap-md py-lg">
+<div class="text-center">
+<h4 class="font-brand-logo text-headline-sm text-primary font-bold">Aquaculture Command</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Version 2.4.12-pro (Build 882)</p>
+</div>
+<button class="flex items-center gap-sm px-xl py-sm rounded-full border border-error text-error font-headline-sm hover:bg-error-container/20 transition-colors active:scale-95 duration-150">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+                Logout
+            </button>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 w-full z-50 bg-surface-container-lowest border-t border-outline-variant shadow-md flex justify-around items-center h-20 px-container-padding pb-safe">
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-5 py-1 hover:bg-surface-container-high transition-colors active:scale-90 transition-all duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-5 py-1 hover:bg-surface-container-high transition-colors active:scale-90 transition-all duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="router">router</span>
+<span class="font-label-md text-label-md">Devices</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-5 py-1 hover:bg-surface-container-high transition-colors active:scale-90 transition-all duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="notifications_active">notifications_active</span>
+<span class="font-label-md text-label-md">Alerts</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container rounded-full px-5 py-1 active:scale-90 transition-all duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="settings" style="font-variation-settings: 'FILL' 1;">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</a>
+</nav>
+<script>
+        // Micro-interaction for toggles
+        document.querySelectorAll('.toggle-switch').forEach(toggle => {
+            toggle.addEventListener('change', function() {
+                // Future logic for saving state could go here
+                console.log('Notification setting updated');
+            });
+        });
+
+        // Add visual feedback to interactive elements
+        const buttons = document.querySelectorAll('button, a');
+        buttons.forEach(btn => {
+            btn.addEventListener('touchstart', () => {
+                btn.classList.add('opacity-80');
+            });
+            btn.addEventListener('touchend', () => {
+                btn.classList.remove('opacity-80');
+            });
+        });
+    </script>
+</body></html>

@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+
+<html class="light" lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .active-tab-icon {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "tertiary-fixed-dim": "#feb875",
+                      "surface": "#f8f9ff",
+                      "surface-container-high": "#dce9ff",
+                      "inverse-primary": "#9acbfd",
+                      "surface-bright": "#f8f9ff",
+                      "primary": "#003354",
+                      "on-primary": "#ffffff",
+                      "on-primary-fixed": "#001d33",
+                      "inverse-on-surface": "#eaf1ff",
+                      "secondary-fixed": "#78f6f5",
+                      "on-tertiary": "#ffffff",
+                      "surface-tint": "#2e628e",
+                      "primary-fixed": "#cfe5ff",
+                      "secondary-container": "#78f6f5",
+                      "on-tertiary-container": "#eaa765",
+                      "on-secondary-container": "#007070",
+                      "on-tertiary-fixed-variant": "#6a3b00",
+                      "surface-variant": "#d3e4fe",
+                      "surface-container-lowest": "#ffffff",
+                      "on-primary-container": "#89baeb",
+                      "on-secondary-fixed-variant": "#004f50",
+                      "error": "#ba1a1a",
+                      "surface-dim": "#cbdbf5",
+                      "on-secondary-fixed": "#002020",
+                      "tertiary-container": "#6a3b00",
+                      "background": "#f8f9ff",
+                      "secondary-fixed-dim": "#58d9d9",
+                      "secondary": "#006a6a",
+                      "primary-fixed-dim": "#9acbfd",
+                      "on-surface-variant": "#42474e",
+                      "surface-container-highest": "#d3e4fe",
+                      "tertiary-fixed": "#ffdcbf",
+                      "on-error-container": "#93000a",
+                      "on-surface": "#0b1c30",
+                      "outline": "#72777f",
+                      "on-primary-fixed-variant": "#0b4a75",
+                      "inverse-surface": "#213145",
+                      "on-secondary": "#ffffff",
+                      "outline-variant": "#c1c7d0",
+                      "on-tertiary-fixed": "#2d1600",
+                      "on-background": "#0b1c30",
+                      "error-container": "#ffdad6",
+                      "surface-container-low": "#eff4ff",
+                      "tertiary": "#4a2800",
+                      "primary-container": "#0b4a75",
+                      "on-error": "#ffffff",
+                      "surface-container": "#e5eeff"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "xs": "8px",
+                      "container-padding": "20px",
+                      "xl": "32px",
+                      "sm": "12px",
+                      "lg": "24px",
+                      "md": "16px",
+                      "base": "4px",
+                      "card-gap": "16px"
+              },
+              "fontFamily": {
+                      "body-md": ["Inter"],
+                      "body-lg": ["Inter"],
+                      "headline-lg": ["Inter"],
+                      "headline-sm": ["Inter"],
+                      "data-display": ["Inter"],
+                      "body-sm": ["Inter"],
+                      "label-md": ["Inter"],
+                      "headline-md": ["Inter"]
+              },
+              "fontSize": {
+                      "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                      "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                      "data-display": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.03em", "fontWeight": "700"}],
+                      "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                      "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                      "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                      "headline-sm-mobile": ["18px", {"lineHeight": "24px", "fontWeight": "700"}]
+              }
+            },
+          },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface font-body-md min-h-screen pb-32">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-surface/90 backdrop-blur-md border-b border-outline-variant shadow-sm flex justify-between items-center px-container-padding h-16">
+<div class="flex items-center gap-4">
+<button class="p-2 hover:bg-surface-container-high rounded-full transition-colors active:scale-95 duration-200">
+<span class="material-symbols-outlined text-primary">arrow_back</span>
+</button>
+<h1 class="font-headline-sm-mobile text-headline-sm-mobile font-bold text-primary tracking-tight">Kontrol Aerasi</h1>
+</div>
+<button class="p-2 hover:bg-surface-container-high rounded-full transition-colors relative active:scale-95 duration-200">
+<span class="material-symbols-outlined text-primary">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full"></span>
+</button>
+</header>
+<main class="pt-20 px-container-padding flex flex-col gap-card-gap">
+<!-- Current Status Card -->
+<section class="bg-surface-container-lowest rounded-xl p-lg shadow-[0_4px_12px_rgba(11,74,117,0.05)] border border-outline-variant">
+<div class="flex justify-between items-start mb-md">
+<div>
+<p class="font-label-md text-label-md text-outline uppercase tracking-wider mb-xs">Status Saat Ini</p>
+<h2 class="font-headline-md text-headline-md text-primary">Sistem Berjalan</h2>
+</div>
+<div class="flex items-center gap-2 px-3 py-1 bg-secondary-container/30 text-on-secondary-container rounded-full">
+<span class="w-2 h-2 bg-secondary rounded-full animate-pulse"></span>
+<span class="font-label-md text-label-md">Aktif</span>
+</div>
+</div>
+<div class="flex flex-col items-center justify-center py-6">
+<div class="relative w-48 h-48 flex items-center justify-center">
+<svg class="absolute inset-0 w-full h-full transform -rotate-90">
+<circle class="text-surface-container-high" cx="96" cy="96" fill="transparent" r="88" stroke="currentColor" stroke-width="8"></circle>
+<circle class="text-primary transition-all duration-1000" cx="96" cy="96" fill="transparent" r="88" stroke="currentColor" stroke-dasharray="552.92" stroke-dashoffset="138.23" stroke-width="8"></circle>
+</svg>
+<div class="flex flex-col items-center">
+<span class="material-symbols-outlined text-primary text-[48px]" style="font-variation-settings: 'FILL' 1;">air</span>
+<span class="font-data-display text-data-display text-primary mt-1">ON</span>
+</div>
+</div>
+<button class="mt-8 relative inline-flex h-12 w-24 items-center rounded-full bg-primary-container transition-colors focus:outline-none" id="aerationToggle" onclick="toggleAeration(this)">
+<span class="sr-only">Toggle Aerasi</span>
+<span class="translate-x-12 inline-block h-10 w-10 transform rounded-full bg-white shadow-lg transition-transform duration-300 ease-in-out"></span>
+</button>
+</div>
+</section>
+<!-- Control Mode -->
+<section class="bg-surface-container-lowest rounded-xl p-md border border-outline-variant">
+<p class="font-label-md text-label-md text-outline mb-md uppercase tracking-wider">Mode Kontrol</p>
+<div class="flex bg-surface-container-low p-1 rounded-lg">
+<button class="flex-1 py-2 font-label-md text-label-md rounded-md transition-all duration-200 bg-surface-container-lowest text-primary shadow-sm" id="mode-manual" onclick="switchMode('manual')">Manual</button>
+<button class="flex-1 py-2 font-label-md text-label-md rounded-md transition-all duration-200 text-outline" id="mode-otomatis" onclick="switchMode('otomatis')">Otomatis</button>
+</div>
+</section>
+<!-- Auto Mode Settings (Expandable) -->
+<section class="bg-surface-container-lowest rounded-xl p-md border border-outline-variant opacity-50 pointer-events-none transition-all duration-300" id="auto-settings">
+<div class="flex justify-between items-center mb-md">
+<h3 class="font-headline-sm text-headline-sm text-primary">Ambangi Batas DO</h3>
+<span class="material-symbols-outlined text-outline">settings</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-lg">Aerasi akan aktif secara otomatis berdasarkan kadar oksigen terlarut.</p>
+<div class="bg-surface-container-low rounded-lg p-lg">
+<div class="flex justify-between items-center mb-xs">
+<span class="font-label-md text-label-md text-on-surface-variant">Target Minimum DO</span>
+<span class="font-headline-sm text-headline-sm text-primary">5.0 mg/L</span>
+</div>
+<input class="w-full h-2 bg-outline-variant rounded-lg appearance-none cursor-pointer accent-primary" max="10" min="0" step="0.1" type="range" value="5"/>
+<p class="font-body-sm text-body-sm text-outline mt-sm italic">"Aktifkan jika DO &lt; 5.0 mg/L"</p>
+</div>
+</section>
+<!-- Schedule Card -->
+<section class="bg-surface-container-lowest rounded-xl p-md border border-outline-variant">
+<div class="flex justify-between items-center mb-md">
+<h3 class="font-headline-sm text-headline-sm text-primary">Penjadwalan</h3>
+<button class="p-1 text-primary hover:bg-primary-container/20 rounded-md">
+<span class="material-symbols-outlined">add_circle</span>
+</button>
+</div>
+<div class="flex items-center gap-4 bg-primary-container/10 p-md rounded-lg border border-primary-container/20">
+<div class="w-12 h-12 bg-primary-container flex items-center justify-center rounded-xl text-on-primary-container">
+<span class="material-symbols-outlined">schedule</span>
+</div>
+<div class="flex-1">
+<p class="font-label-md text-label-md text-primary font-bold">Dini Hari</p>
+<p class="font-body-md text-body-md text-on-surface-variant">02:00 - 05:00 Pagi</p>
+</div>
+<div class="relative inline-flex h-6 w-11 items-center rounded-full bg-secondary">
+<span class="translate-x-6 inline-block h-4 w-4 transform rounded-full bg-white transition"></span>
+</div>
+</div>
+</section>
+<!-- Activity Log -->
+<section class="bg-surface-container-lowest rounded-xl p-md border border-outline-variant mb-lg">
+<h3 class="font-headline-sm text-headline-sm text-primary mb-md">Log Aktivitas</h3>
+<div class="space-y-4">
+<!-- Log Item 1 -->
+<div class="flex gap-4 border-l-4 border-secondary pl-4 py-1">
+<div class="flex-1">
+<p class="font-label-md text-label-md text-primary font-bold">Aerasi aktif selama 3 jam</p>
+<p class="font-body-sm text-body-sm text-outline">Tadi malam, 02:00 - 05:00</p>
+</div>
+<span class="font-label-md text-label-md text-on-surface-variant mt-1">Otomatis</span>
+</div>
+<!-- Log Item 2 -->
+<div class="flex gap-4 border-l-4 border-outline-variant pl-4 py-1">
+<div class="flex-1">
+<p class="font-label-md text-label-md text-primary font-bold">Aerasi aktif selama 45 mnt</p>
+<p class="font-body-sm text-body-sm text-outline">Kemarin, 14:15 - 15:00</p>
+</div>
+<span class="font-label-md text-label-md text-on-surface-variant mt-1">Manual</span>
+</div>
+<!-- Log Item 3 -->
+<div class="flex gap-4 border-l-4 border-secondary pl-4 py-1">
+<div class="flex-1">
+<p class="font-label-md text-label-md text-primary font-bold">Aerasi aktif selama 2 jam</p>
+<p class="font-body-sm text-body-sm text-outline">Kemarin, 02:00 - 04:00</p>
+</div>
+<span class="font-label-md text-label-md text-on-surface-variant mt-1">Otomatis</span>
+</div>
+</div>
+<button class="w-full mt-lg py-2 text-primary font-label-md text-label-md border border-primary-container/50 rounded-lg hover:bg-primary-container/10 transition-colors">
+                Lihat Semua Riwayat
+            </button>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 w-full z-50 rounded-t-xl bg-surface dark:bg-surface-container shadow-[0_-4px_12px_rgba(11,74,117,0.05)] flex justify-around items-center px-xs pb-6 pt-3">
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1.5 hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined mb-1">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container rounded-xl px-4 py-1.5 transition-all scale-105" href="#">
+<span class="material-symbols-outlined mb-1 active-tab-icon">water_ec</span>
+<span class="font-label-md text-label-md">Water</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1.5 hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined mb-1">set_meal</span>
+<span class="font-label-md text-label-md">Feeder</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1.5 hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined mb-1">notifications</span>
+<span class="font-label-md text-label-md">Alerts</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1.5 hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined mb-1">query_stats</span>
+<span class="font-label-md text-label-md">Analytics</span>
+</a>
+</nav>
+<script>
+        function toggleAeration(btn) {
+            const circle = btn.querySelector('span:last-child');
+            const statusText = document.querySelector('h2');
+            const dataDisplay = document.querySelector('.font-data-display');
+            const svgPath = document.querySelector('circle.text-primary');
+            const statusTag = document.querySelector('.bg-secondary-container\\/30');
+
+            if (circle.classList.contains('translate-x-12')) {
+                // Turn OFF
+                circle.classList.remove('translate-x-12');
+                circle.classList.add('translate-x-1');
+                btn.classList.remove('bg-primary-container');
+                btn.classList.add('bg-outline-variant');
+                statusText.innerText = "Sistem Berhenti";
+                dataDisplay.innerText = "OFF";
+                svgPath.style.strokeDashoffset = "552.92"; // Clear circle
+                statusTag.classList.remove('bg-secondary-container/30', 'text-on-secondary-container');
+                statusTag.classList.add('bg-surface-container-high', 'text-outline');
+                statusTag.querySelector('span:first-child').classList.remove('animate-pulse', 'bg-secondary');
+                statusTag.querySelector('span:first-child').classList.add('bg-outline');
+            } else {
+                // Turn ON
+                circle.classList.remove('translate-x-1');
+                circle.classList.add('translate-x-12');
+                btn.classList.add('bg-primary-container');
+                btn.classList.remove('bg-outline-variant');
+                statusText.innerText = "Sistem Berjalan";
+                dataDisplay.innerText = "ON";
+                svgPath.style.strokeDashoffset = "138.23"; // 75% progress
+                statusTag.classList.add('bg-secondary-container/30', 'text-on-secondary-container');
+                statusTag.classList.remove('bg-surface-container-high', 'text-outline');
+                statusTag.querySelector('span:first-child').classList.add('animate-pulse', 'bg-secondary');
+                statusTag.querySelector('span:first-child').classList.remove('bg-outline');
+            }
+        }
+
+        function switchMode(mode) {
+            const manualBtn = document.getElementById('mode-manual');
+            const autoBtn = document.getElementById('mode-otomatis');
+            const autoSettings = document.getElementById('auto-settings');
+
+            if (mode === 'otomatis') {
+                autoBtn.classList.add('bg-surface-container-lowest', 'text-primary', 'shadow-sm');
+                autoBtn.classList.remove('text-outline');
+                manualBtn.classList.remove('bg-surface-container-lowest', 'text-primary', 'shadow-sm');
+                manualBtn.classList.add('text-outline');
+                autoSettings.classList.remove('opacity-50', 'pointer-events-none');
+            } else {
+                manualBtn.classList.add('bg-surface-container-lowest', 'text-primary', 'shadow-sm');
+                manualBtn.classList.remove('text-outline');
+                autoBtn.classList.remove('bg-surface-container-lowest', 'text-primary', 'shadow-sm');
+                autoBtn.classList.add('text-outline');
+                autoSettings.classList.add('opacity-50', 'pointer-events-none');
+            }
+        }
+    </script>
+</body></html>

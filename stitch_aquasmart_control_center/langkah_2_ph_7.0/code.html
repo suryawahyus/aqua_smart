@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+
+<html lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container-high": "#dce9ff",
+                    "tertiary-fixed-dim": "#feb875",
+                    "on-secondary-fixed": "#002020",
+                    "outline": "#72777f",
+                    "surface-dim": "#cbdbf5",
+                    "secondary-fixed-dim": "#58d9d9",
+                    "on-surface": "#0b1c30",
+                    "inverse-surface": "#213145",
+                    "inverse-on-surface": "#eaf1ff",
+                    "background": "#f8f9ff",
+                    "on-secondary-container": "#007070",
+                    "on-primary-fixed": "#001d33",
+                    "on-tertiary-fixed": "#2d1600",
+                    "on-primary-fixed-variant": "#0b4a75",
+                    "secondary": "#006a6a",
+                    "tertiary-container": "#6a3b00",
+                    "secondary-container": "#78f6f5",
+                    "surface-bright": "#f8f9ff",
+                    "primary-fixed-dim": "#9acbfd",
+                    "on-secondary": "#ffffff",
+                    "on-background": "#0b1c30",
+                    "on-tertiary": "#ffffff",
+                    "inverse-primary": "#9acbfd",
+                    "error": "#ba1a1a",
+                    "tertiary": "#4a2800",
+                    "surface": "#f8f9ff",
+                    "on-primary": "#ffffff",
+                    "surface-container-low": "#eff4ff",
+                    "on-tertiary-fixed-variant": "#6a3b00",
+                    "on-tertiary-container": "#eaa765",
+                    "primary-container": "#0b4a75",
+                    "surface-container-lowest": "#ffffff",
+                    "primary-fixed": "#cfe5ff",
+                    "on-error-container": "#93000a",
+                    "surface-container-highest": "#d3e4fe",
+                    "surface-variant": "#d3e4fe",
+                    "surface-tint": "#2e628e",
+                    "error-container": "#ffdad6",
+                    "secondary-fixed": "#78f6f5",
+                    "outline-variant": "#c1c7d0",
+                    "on-secondary-fixed-variant": "#004f50",
+                    "on-error": "#ffffff",
+                    "on-surface-variant": "#42474e",
+                    "surface-container": "#e5eeff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "container-padding": "20px",
+                    "md": "16px",
+                    "lg": "24px",
+                    "xs": "8px",
+                    "xl": "32px",
+                    "sm": "12px",
+                    "card-gap": "16px",
+                    "base": "4px"
+            },
+            "fontFamily": {
+                    "data-display": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "headline-sm": ["Inter"],
+                    "body-md": ["Inter"],
+                    "label-md": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "body-sm": ["Inter"],
+                    "body-lg": ["Inter"]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .shimmer {
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            background-size: 200% 100%;
+            animation: shimmer 2s infinite;
+        }
+        @keyframes shimmer {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+        .pulse-soft {
+            animation: pulse-soft 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        @keyframes pulse-soft {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.6; }
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen font-body-md flex flex-col">
+<!-- Top App Bar -->
+<header class="fixed top-0 w-full z-50 bg-surface shadow-sm h-16">
+<div class="flex items-center justify-between px-md h-full w-full max-w-7xl mx-auto">
+<div class="flex items-center gap-4">
+<button class="active:scale-95 transition-transform duration-150 p-2 rounded-full hover:bg-surface-container-high text-primary">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<h1 class="font-headline-sm text-headline-sm font-bold text-on-surface">Sensor Calibration</h1>
+</div>
+<button class="active:scale-95 transition-transform duration-150 p-2 rounded-full hover:bg-surface-container-high text-primary">
+<span class="material-symbols-outlined">help_outline</span>
+</button>
+</div>
+</header>
+<main class="flex-grow pt-20 pb-24 px-container-padding max-w-lg mx-auto w-full">
+<!-- Progress Stepper -->
+<div class="mb-lg">
+<div class="flex justify-between items-center mb-xs">
+<span class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Langkah 2 dari 4</span>
+<span class="font-label-md text-label-md text-primary font-bold">50% Selesai</span>
+</div>
+<div class="h-2 w-full bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-primary w-1/2 transition-all duration-500"></div>
+</div>
+</div>
+<!-- Instruction Section -->
+<div class="mb-lg">
+<h2 class="font-headline-md text-headline-md text-on-surface mb-sm">Langkah 2: Buffer pH 7.0</h2>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+                Celupkan probe ke dalam larutan buffer pH 7.0. Pastikan ujung sensor terendam sepenuhnya dan tunggu hingga pembacaan stabil.
+            </p>
+</div>
+<!-- Real-time Reading Card -->
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant p-lg shadow-sm relative overflow-hidden mb-xl">
+<!-- Visual Indication of Liquid/Stable State -->
+<div class="absolute top-0 right-0 p-md">
+<div class="flex items-center gap-2 px-3 py-1 bg-secondary-container text-on-secondary-container rounded-full pulse-soft">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">graphic_eq</span>
+<span class="font-label-md text-label-md">Stabilizing...</span>
+</div>
+</div>
+<div class="flex flex-col items-center justify-center py-8">
+<span class="font-label-md text-label-md text-on-surface-variant mb-2">PEMBACAAN SAAT INI</span>
+<div class="flex items-baseline gap-2">
+<span class="font-data-display text-data-display text-on-surface" id="ph-value">7.02</span>
+<span class="font-headline-sm text-headline-sm text-on-surface-variant">pH</span>
+</div>
+<!-- Tiny Sparkline Concept (Mockup) -->
+<div class="mt-6 w-full h-12 flex items-end gap-1 px-4">
+<div class="bg-primary-container/20 w-full h-4 rounded-sm relative overflow-hidden">
+<div class="absolute inset-0 shimmer opacity-30"></div>
+<div class="h-full bg-primary/40 w-3/4 rounded-sm"></div>
+</div>
+</div>
+</div>
+<!-- Hardware Instruction Image -->
+<div class="mt-4 rounded-lg overflow-hidden bg-surface-container aspect-video relative border border-outline-variant">
+<img alt="Probe calibration" class="w-full h-full object-cover" data-alt="A macro close-up photograph of a professional industrial pH sensor probe being dipped into a clear laboratory beaker containing a vibrant light blue buffer solution. The setting is a clean, modern aquaculture laboratory with soft high-key lighting. The style is professional and clinical, emphasizing precision engineering with a palette of whites, soft greys, and technical primary blues. The focus is sharp on the glass electrode of the sensor." src="https://lh3.googleusercontent.com/aida-public/AB6AXuArTLAjzk9klYbQFFXA65mzt3Z03iMl724sbpq1NmdTVmK4_eB4E_A3rRmzBB15ElW6fknNj46ASlckv7_gQeAGN2QSral790VIgee_W7YNnAEn3SUUfv2NiwnaFzoiL-hmKwMWoNURTQAtBDHzh0dhGX5JvnrmDqtqQ4TQ1sytMjcbY_BcKCnSz8hPPsxSWc4qfkpdWUuLBWRbTZ-lBHcmhTZLvcFHLyFFpN7qwAcAraW2qAxSqZT32UbMDHDc2nw8P9Gxi87S-VwU"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent"></div>
+</div>
+</div>
+<!-- Alert/Status Message -->
+<div class="flex items-start gap-md p-md bg-surface-container-high rounded-lg border-l-4 border-primary mb-xl">
+<span class="material-symbols-outlined text-primary">info</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+                Gunakan air distilasi untuk membilas probe di antara larutan buffer guna mencegah kontaminasi silang.
+            </p>
+</div>
+</main>
+<!-- Bottom Action Bar (Desktop-ish feel on Mobile) -->
+<footer class="fixed bottom-0 w-full bg-surface-container-lowest shadow-[0_-4px_12px_rgba(0,32,32,0.05)] px-container-padding py-4 z-50">
+<div class="max-w-lg mx-auto flex gap-4">
+<button class="flex-1 py-3 px-6 rounded-full border border-outline text-on-surface font-headline-sm text-sm flex items-center justify-center gap-2 active:scale-95 transition-all hover:bg-surface-container">
+                Kembali
+            </button>
+<button class="flex-1 py-3 px-6 rounded-full bg-primary text-on-primary font-headline-sm text-sm flex items-center justify-center gap-2 active:scale-95 transition-all shadow-md hover:bg-primary-container">
+                Lanjut
+                <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</div>
+</footer>
+<script>
+        // Simple interactive simulation for the pH reading
+        const phDisplay = document.getElementById('ph-value');
+        let currentPh = 7.02;
+
+        setInterval(() => {
+            // Mimic slight fluctuations during stabilization
+            const fluctuation = (Math.random() - 0.5) * 0.02;
+            currentPh = (7.0 + fluctuation).toFixed(2);
+            phDisplay.textContent = currentPh;
+        }, 1500);
+
+        // Simulated "Stabilizing" progress
+        setTimeout(() => {
+            const statusIndicator = document.querySelector('.pulse-soft');
+            if (statusIndicator) {
+                // After 10 seconds, mock a stable state
+                // statusIndicator.classList.remove('bg-secondary-container', 'text-on-secondary-container', 'pulse-soft');
+                // statusIndicator.classList.add('bg-green-100', 'text-green-800');
+                // statusIndicator.innerHTML = '<span class="material-symbols-outlined text-[18px]">check_circle</span><span class="font-label-md text-label-md">Stabil</span>';
+            }
+        }, 8000);
+    </script>
+</body></html>

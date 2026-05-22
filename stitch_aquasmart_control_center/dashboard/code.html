@@ -1,0 +1,297 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Dashboard - Aquaculture Command</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container": "#e5eeff",
+                        "primary-container": "#0b4a75",
+                        "on-secondary-fixed-variant": "#004f50",
+                        "on-primary-fixed": "#001d33",
+                        "surface-container-high": "#dce9ff",
+                        "on-tertiary": "#ffffff",
+                        "primary-fixed": "#cfe5ff",
+                        "outline-variant": "#c1c7d0",
+                        "on-secondary-container": "#007070",
+                        "secondary": "#006a6a",
+                        "surface-container-low": "#eff4ff",
+                        "on-primary-fixed-variant": "#0b4a75",
+                        "on-tertiary-container": "#eaa765",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary-fixed": "#78f6f5",
+                        "tertiary": "#4a2800",
+                        "secondary-container": "#78f6f5",
+                        "on-error": "#ffffff",
+                        "surface-container-highest": "#d3e4fe",
+                        "surface": "#f8f9ff",
+                        "inverse-primary": "#9acbfd",
+                        "surface-variant": "#d3e4fe",
+                        "on-primary-container": "#89baeb",
+                        "surface-dim": "#cbdbf5",
+                        "secondary-fixed-dim": "#58d9d9",
+                        "error": "#ba1a1a",
+                        "inverse-on-surface": "#eaf1ff",
+                        "tertiary-fixed-dim": "#feb875",
+                        "on-surface-variant": "#42474e",
+                        "surface-tint": "#2e628e",
+                        "on-error-container": "#93000a",
+                        "inverse-surface": "#213145",
+                        "tertiary-fixed": "#ffdcbf",
+                        "on-tertiary-fixed": "#2d1600",
+                        "on-surface": "#0b1c30",
+                        "on-primary": "#ffffff",
+                        "outline": "#72777f",
+                        "primary-fixed-dim": "#9acbfd",
+                        "surface-bright": "#f8f9ff",
+                        "primary": "#003354",
+                        "error-container": "#ffdad6",
+                        "on-background": "#0b1c30",
+                        "tertiary-container": "#6a3b00",
+                        "on-secondary-fixed": "#002020",
+                        "on-secondary": "#ffffff",
+                        "on-tertiary-fixed-variant": "#6a3b00",
+                        "background": "#f8f9ff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "md": "16px",
+                        "container-padding": "20px",
+                        "xl": "32px",
+                        "xs": "8px",
+                        "card-gap": "16px",
+                        "sm": "12px",
+                        "base": "4px",
+                        "lg": "24px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Inter"],
+                        "label-md": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-sm": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "data-display": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "data-display": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.03em", "fontWeight": "700"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .icon-fill {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .shadow-ambient {
+            box-shadow: 0 4px 12px rgba(11, 74, 117, 0.05);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface font-body-md antialiased pb-24 pt-16">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-surface/90 backdrop-blur-md border-b border-outline-variant shadow-sm flex justify-between items-center px-container-padding h-16 w-full">
+<div class="flex items-center gap-sm">
+<img alt="User profile avatar" class="w-8 h-8 rounded-full object-cover" data-alt="A close-up portrait of a professional individual looking slightly off-camera with a confident expression. The lighting is soft and natural, emphasizing a modern, approachable aesthetic suitable for a corporate SaaS application avatar. The background is slightly out of focus, colored in neutral tones to keep the focus entirely on the subject." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAAFIThMwOWTB9PiGkOdTfV5aGqTORmHKGufd-rzzS1YTsue_sF0JbJMnQazWQp2RROJrwF0kTwBDgTw_Y5yP9Yo0tdjDTJvDs6PjmB4SRpVIiZF8cftEf9TC6z90vBw09MP72iLuopeIM94KNpTOYy7jx62QcBLB6lMdkKKRJSv0HeBNtND1NGqtQR0uCXc6wAuLxaz2Yk63zLO7WaVrQGhz-i-PGOLEImLliWo506E1p02dw7O39kZ8rPxnRkQflwNxBWDG9cKq2q">
+<h1 class="font-headline-sm text-headline-sm font-bold text-primary tracking-tight">Aquaculture Command</h1>
+</div>
+<button class="text-primary hover:bg-surface-container-high transition-colors p-xs rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+</header>
+<!-- Main Content -->
+<main class="px-container-padding py-md max-w-3xl mx-auto space-y-lg">
+<!-- Welcome Section -->
+<div class="mb-lg">
+    <div class="flex items-center gap-sm">
+        <button class="flex items-center justify-between w-full md:w-64 bg-surface-container-low border border-outline-variant px-md py-sm rounded-lg hover:bg-surface-container-high transition-colors text-on-surface">
+            <div class="flex items-center gap-sm">
+                <span class="material-symbols-outlined text-primary">grid_view</span>
+                <span class="font-headline-sm text-base font-semibold">Kolam Lele 1</span>
+            </div>
+            <span class="material-symbols-outlined">arrow_drop_down</span>
+        </button>
+    </div>
+</div><section>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Welcome back,</p>
+<h2 class="font-headline-md text-headline-md text-on-surface">Pond Manager</h2>
+</section>
+<!-- Summary Grid -->
+<section class="grid grid-cols-2 md:grid-cols-3 gap-card-gap">
+<!-- pH Card -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-sm shadow-ambient flex flex-col justify-between h-32">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface-variant uppercase">pH Level</span>
+<span class="material-symbols-outlined text-secondary icon-fill" data-weight="fill">science</span>
+</div>
+<div>
+<div class="font-data-display text-data-display text-primary">7.2</div>
+<div class="font-body-sm text-body-sm text-secondary flex items-center gap-base mt-1">
+<span class="material-symbols-outlined text-[16px]">check_circle</span> Optimal
+                    </div>
+</div>
+</div>
+<!-- Temp Card -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-sm shadow-ambient flex flex-col justify-between h-32">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface-variant uppercase">Temperature</span>
+<span class="material-symbols-outlined text-tertiary-container icon-fill" data-weight="fill">thermostat</span>
+</div>
+<div>
+<div class="font-data-display text-data-display text-primary">28°C</div>
+<div class="font-body-sm text-body-sm text-tertiary-container flex items-center gap-base mt-1">
+<span class="material-symbols-outlined text-[16px]">trending_up</span> +0.5°
+                    </div>
+</div>
+</div>
+<!-- Water Level Card -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-sm shadow-ambient flex flex-col justify-between h-32 col-span-2 md:col-span-1">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface-variant uppercase">Water Level</span>
+<span class="material-symbols-outlined text-primary icon-fill" data-weight="fill">water</span>
+</div>
+<div>
+<div class="font-data-display text-data-display text-primary">85%</div>
+<div class="w-full bg-surface-container-high rounded-full h-2 mt-2">
+<div class="bg-primary h-2 rounded-full" style="width: 85%"></div>
+</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant mt-1">Normal</div>
+</div>
+</div>
+</section>
+<!-- System Status -->
+<section>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-md">System Status</h3>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-card-gap">
+<!-- Aerasi -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-md shadow-ambient flex items-center justify-between">
+<div class="flex items-center gap-sm">
+<div class="w-10 h-10 rounded-full bg-secondary-container flex items-center justify-center text-on-secondary-container">
+<span class="material-symbols-outlined icon-fill">air</span>
+</div>
+<div>
+<div class="font-label-md text-label-md text-on-surface-variant uppercase">Aerasi</div>
+<div class="font-body-md text-body-md text-on-surface font-semibold">On</div>
+</div>
+</div>
+<!-- Toggle -->
+<div class="w-12 h-6 bg-secondary rounded-full relative cursor-pointer">
+<div class="w-4 h-4 bg-on-secondary rounded-full absolute top-1 right-1"></div>
+</div>
+</div>
+<!-- Pompa -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-md shadow-ambient flex items-center justify-between opacity-75">
+<div class="flex items-center gap-sm">
+<div class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined">water_damage</span>
+</div>
+<div>
+<div class="font-label-md text-label-md text-on-surface-variant uppercase">Pompa</div>
+<div class="font-body-md text-body-md text-on-surface font-semibold">Off</div>
+</div>
+</div>
+<!-- Toggle -->
+<div class="w-12 h-6 bg-outline-variant rounded-full relative cursor-pointer">
+<div class="w-4 h-4 bg-on-tertiary rounded-full absolute top-1 left-1"></div>
+</div>
+</div>
+<!-- Feeder -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-lg p-md shadow-ambient flex items-center justify-between">
+<div class="flex items-center gap-sm">
+<div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center text-on-primary-container">
+<span class="material-symbols-outlined icon-fill">set_meal</span>
+</div>
+<div>
+<div class="font-label-md text-label-md text-on-surface-variant uppercase">Feeder</div>
+<div class="font-body-md text-body-md text-on-surface font-semibold">Ready</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Next Feeding & Alert -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-card-gap">
+<!-- Next Feeding -->
+<section class="bg-surface-container-lowest border border-outline-variant rounded-lg p-md shadow-ambient">
+<div class="flex items-center gap-sm mb-sm">
+<span class="material-symbols-outlined text-primary">schedule</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Next Feeding</h3>
+</div>
+<div class="font-body-lg text-body-lg text-primary font-semibold mb-2">12:00 PM (Siang)</div>
+<div class="w-full bg-surface-container-high rounded-full h-3 mb-1 relative overflow-hidden">
+<div class="bg-primary h-3 rounded-full absolute top-0 left-0" style="width: 60%"></div>
+<div class="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0IiBoZWlnaHQ9IjQiPgo8cmVjdCB3aWR0aD0iNCIgaGVpZ2h0PSI0IiBmaWxsPSIjZmZmIiBmaWxsLW9wYWNpdHk9IjAuMSIvPgo8L3N2Zz4=')] opacity-50"></div> <!-- Small pattern overlay instead of full image -->
+</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant text-right">T-Minus 1h 45m</div>
+</section>
+<!-- Recent Alert -->
+<section class="bg-error-container/20 border border-error-container rounded-lg p-md shadow-ambient border-l-4 border-l-error">
+<div class="flex items-center gap-sm mb-xs">
+<span class="material-symbols-outlined text-error icon-fill">warning</span>
+<h3 class="font-headline-sm text-headline-sm text-error">Recent Alert</h3>
+</div>
+<p class="font-body-md text-body-md text-on-surface">Warning: pH slightly high in Pond 2.</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">10 mins ago</p>
+</section>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 w-full z-50 rounded-t-xl bg-surface shadow-[0_-4px_12px_rgba(11,74,117,0.05)] flex justify-around items-center px-xs pb-6 pt-3 md:hidden">
+<!-- Dashboard (Active) -->
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-xl px-4 py-1.5 scale-105 transition-all duration-300 ease-out" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-md text-label-md mt-1">Dashboard</span>
+</a>
+<!-- Water (Inactive) -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1.5 hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined">water_ec</span>
+<span class="font-label-md text-label-md mt-1">Water</span>
+</a>
+<!-- Feeder (Inactive) -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1.5 hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined">set_meal</span>
+<span class="font-label-md text-label-md mt-1">Feeder</span>
+</a>
+<!-- Alerts (Inactive) -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1.5 hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined">notifications</span>
+<span class="font-label-md text-label-md mt-1">Alerts</span>
+</a>
+<!-- Analytics (Inactive) -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1.5 hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined">query_stats</span>
+<span class="font-label-md text-label-md mt-1">Analytics</span>
+</a>
+</nav>
+
+
+</body></html>

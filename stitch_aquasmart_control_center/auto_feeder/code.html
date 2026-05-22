@@ -1,0 +1,310 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Auto Feeder Command</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL,GRAD,opsz@100..700,0..1,-50..200,24&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface-container": "#e5eeff",
+                      "primary-container": "#0b4a75",
+                      "on-secondary-fixed-variant": "#004f50",
+                      "on-primary-fixed": "#001d33",
+                      "surface-container-high": "#dce9ff",
+                      "on-tertiary": "#ffffff",
+                      "primary-fixed": "#cfe5ff",
+                      "outline-variant": "#c1c7d0",
+                      "on-secondary-container": "#007070",
+                      "secondary": "#006a6a",
+                      "surface-container-low": "#eff4ff",
+                      "on-primary-fixed-variant": "#0b4a75",
+                      "on-tertiary-container": "#eaa765",
+                      "surface-container-lowest": "#ffffff",
+                      "secondary-fixed": "#78f6f5",
+                      "tertiary": "#4a2800",
+                      "secondary-container": "#78f6f5",
+                      "on-error": "#ffffff",
+                      "surface-container-highest": "#d3e4fe",
+                      "surface": "#f8f9ff",
+                      "inverse-primary": "#9acbfd",
+                      "surface-variant": "#d3e4fe",
+                      "on-primary-container": "#89baeb",
+                      "surface-dim": "#cbdbf5",
+                      "secondary-fixed-dim": "#58d9d9",
+                      "error": "#ba1a1a",
+                      "inverse-on-surface": "#eaf1ff",
+                      "tertiary-fixed-dim": "#feb875",
+                      "on-surface-variant": "#42474e",
+                      "surface-tint": "#2e628e",
+                      "on-error-container": "#93000a",
+                      "inverse-surface": "#213145",
+                      "tertiary-fixed": "#ffdcbf",
+                      "on-tertiary-fixed": "#2d1600",
+                      "on-surface": "#0b1c30",
+                      "on-primary": "#ffffff",
+                      "outline": "#72777f",
+                      "primary-fixed-dim": "#9acbfd",
+                      "surface-bright": "#f8f9ff",
+                      "primary": "#003354",
+                      "error-container": "#ffdad6",
+                      "on-background": "#0b1c30",
+                      "tertiary-container": "#6a3b00",
+                      "on-secondary-fixed": "#002020",
+                      "on-secondary": "#ffffff",
+                      "on-tertiary-fixed-variant": "#6a3b00",
+                      "background": "#f8f9ff"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "md": "16px",
+                      "container-padding": "20px",
+                      "xl": "32px",
+                      "xs": "8px",
+                      "card-gap": "16px",
+                      "sm": "12px",
+                      "base": "4px",
+                      "lg": "24px"
+              },
+              "fontFamily": {
+                      "body-md": ["Inter"],
+                      "label-md": ["Inter"],
+                      "body-sm": ["Inter"],
+                      "headline-lg": ["Inter"],
+                      "body-lg": ["Inter"],
+                      "headline-sm": ["Inter"],
+                      "headline-md": ["Inter"],
+                      "data-display": ["Inter"]
+              },
+              "fontSize": {
+                      "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                      "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                      "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                      "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                      "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                      "data-display": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.03em", "fontWeight": "700"}]
+              }
+            }
+          }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 20px;
+            width: 20px;
+            border-radius: 50%;
+            background: theme('colors.primary');
+            cursor: pointer;
+            margin-top: -6px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 8px;
+            cursor: pointer;
+            background: theme('colors.surface-container-high');
+            border-radius: 4px;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface font-body-md antialiased min-h-screen pb-24 pt-16 flex flex-col md:items-center">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-surface/90 backdrop-blur-md border-b border-outline-variant shadow-sm flex justify-between items-center px-container-padding h-16 md:max-w-md md:left-1/2 md:-translate-x-1/2">
+<div class="flex items-center gap-sm">
+<div class="w-8 h-8 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center font-label-md text-label-md font-bold uppercase overflow-hidden">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">account_circle</span>
+</div>
+<h1 class="font-headline-sm text-headline-sm font-bold text-primary tracking-tight">Auto Feeder</h1>
+</div>
+<button class="text-on-surface-variant hover:bg-surface-container-high transition-colors p-2 rounded-full active:scale-95 duration-200">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-1 w-full flex flex-col gap-lg px-container-padding py-6 md:max-w-md"><div class="flex flex-col gap-xs mb-2">
+    <button class="w-full flex items-center justify-between px-md py-3 bg-surface-container-low border border-outline-variant rounded-xl shadow-sm hover:bg-surface-container-high transition-colors active:scale-[0.99] duration-200">
+        <div class="flex items-center gap-sm">
+            <span class="material-symbols-outlined text-primary">grid_view</span>
+            <span class="font-body-md font-semibold text-on-surface">Kolam Lele 1</span>
+        </div>
+        <span class="material-symbols-outlined text-outline">expand_more</span>
+    </button>
+</div>
+<!-- Feed Stock Indicator -->
+<section class="bg-surface-container-lowest rounded-xl shadow-sm border border-outline-variant p-md flex flex-col gap-sm relative overflow-hidden">
+<!-- Subtle background pattern for technical feel -->
+<div class="absolute inset-0 opacity-[0.03] pointer-events-none" style="background-image: radial-gradient(theme('colors.primary') 1px, transparent 1px); background-size: 8px 8px;"></div>
+<div class="flex justify-between items-end relative z-10">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-outline uppercase tracking-wider mb-1 flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">inventory_2</span> Silo Status
+                    </span>
+<h2 class="font-headline-md text-headline-md text-primary">Feed Stock</h2>
+</div>
+<span class="font-data-display text-data-display text-primary leading-none">65%</span>
+</div>
+<div class="h-6 w-full bg-surface-container-high rounded-lg overflow-hidden mt-2 relative border border-outline-variant/30">
+<div class="h-full bg-primary transition-all duration-1000 ease-in-out relative overflow-hidden" style="width: 65%;">
+<!-- Subtle stripe effect on progress bar -->
+<div class="absolute inset-0 opacity-20" style="background-image: linear-gradient(45deg, rgba(255,255,255,0.15) 25%, transparent 25%, transparent 50%, rgba(255,255,255,0.15) 50%, rgba(255,255,255,0.15) 75%, transparent 75%, transparent); background-size: 1rem 1rem;"></div>
+</div>
+</div>
+<div class="flex justify-end mt-1">
+<span class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">schedule</span> Estimasi: 4 hari tersisa
+                </span>
+</div>
+</section>
+<!-- Feeding Schedule -->
+<section class="flex flex-col gap-sm">
+<h3 class="font-label-md text-label-md text-outline uppercase tracking-wider pl-1 flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">calendar_clock</span> Jadwal Hari Ini
+            </h3>
+<!-- Pagi Card (Completed) -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm border border-outline-variant p-md flex justify-between items-center relative overflow-hidden">
+<div class="absolute left-0 top-0 bottom-0 w-[4px] bg-secondary"></div>
+<div class="flex flex-col gap-1 pl-2">
+<span class="font-headline-sm text-headline-sm text-on-surface">07:00 <span class="font-body-sm text-body-sm text-on-surface-variant ml-1 font-normal">Pagi</span></span>
+<span class="font-label-md text-label-md text-secondary flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">check_circle</span> SELESAI
+                    </span>
+</div>
+<div class="bg-surface-container py-1 px-3 rounded-md border border-outline-variant/50">
+<span class="font-body-md text-body-md text-primary font-semibold">500g</span>
+</div>
+</div>
+<!-- Siang Card (Next / Active) -->
+<div class="bg-primary-container rounded-xl shadow-md border border-primary p-md flex justify-between items-center relative overflow-hidden ring-1 ring-primary/50">
+<div class="absolute inset-0 bg-gradient-to-r from-primary-container to-surface-tint opacity-20 pointer-events-none"></div>
+<div class="absolute left-0 top-0 bottom-0 w-[4px] bg-primary-fixed"></div>
+<div class="flex flex-col gap-1 pl-2 relative z-10">
+<span class="font-headline-sm text-headline-sm text-on-primary-container">12:00 <span class="font-body-sm text-body-sm text-on-primary-container/80 ml-1 font-normal">Siang</span></span>
+<span class="font-label-md text-label-md text-secondary-fixed flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px] animate-pulse" style="font-variation-settings: 'FILL' 1;">play_circle</span> BERIKUTNYA
+                    </span>
+</div>
+<div class="bg-surface-tint/30 py-1 px-3 rounded-md border border-primary-fixed/30 relative z-10">
+<span class="font-body-md text-body-md text-on-primary-container font-bold">500g</span>
+</div>
+</div>
+<!-- Sore Card (Pending) -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm border border-outline-variant p-md flex justify-between items-center relative overflow-hidden opacity-75">
+<div class="absolute left-0 top-0 bottom-0 w-[4px] bg-outline-variant"></div>
+<div class="flex flex-col gap-1 pl-2">
+<span class="font-headline-sm text-headline-sm text-on-surface-variant">17:00 <span class="font-body-sm text-body-sm text-outline ml-1 font-normal">Sore</span></span>
+<span class="font-label-md text-label-md text-outline flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">hourglass_empty</span> MENUNGGU
+                    </span>
+</div>
+<div class="bg-surface-container py-1 px-3 rounded-md border border-outline-variant/30">
+<span class="font-body-md text-body-md text-on-surface-variant font-medium">500g</span>
+</div>
+</div>
+</section>
+<!-- Dosis Slider -->
+<section class="bg-surface-container-lowest rounded-xl shadow-sm border border-outline-variant p-md flex flex-col gap-md mt-2">
+<div class="flex justify-between items-end border-b border-outline-variant/30 pb-3">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-outline uppercase tracking-wider mb-1 flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">tune</span> Konfigurasi
+                    </span>
+<h3 class="font-headline-sm text-headline-sm text-primary">Dosis per Sesi</h3>
+</div>
+<span class="font-headline-md text-headline-md text-primary bg-surface-container px-3 py-1 rounded-lg border border-outline-variant/50">500<span class="text-body-sm font-normal text-on-surface-variant">g</span></span>
+</div>
+<div class="pt-2 pb-1 relative">
+<input aria-label="Adjust dose amount" class="w-full appearance-none bg-transparent relative z-10" id="doseSlider" max="1000" min="100" step="50" type="range" value="500">
+<!-- Custom track background to show fill level (simulated via JS normally, static here for design) -->
+<div class="absolute top-1/2 left-0 -translate-y-1/2 h-2 w-full bg-surface-container-high rounded-full pointer-events-none"></div>
+<div class="absolute top-1/2 left-0 -translate-y-1/2 h-2 w-[45%] bg-primary rounded-l-full pointer-events-none"></div>
+</div>
+<div class="flex justify-between font-label-md text-label-md text-outline px-1">
+<span class="">100g</span>
+<span class="">1000g</span>
+</div>
+</section>
+<!-- Manual Feeding Action -->
+<section class="mt-4 mb-6">
+<button class="w-full bg-primary text-on-primary font-headline-sm text-headline-sm py-4 rounded-xl flex items-center justify-center gap-3 shadow-md hover:bg-surface-tint transition-all active:scale-[0.98] duration-200 border border-primary-container relative overflow-hidden group">
+<div class="absolute inset-0 bg-white/10 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">sensors</span>
+                Feeding Sekarang
+            </button>
+<p class="text-center font-body-sm text-body-sm text-on-surface-variant mt-3 flex items-center justify-center gap-1">
+<span class="material-symbols-outlined text-[16px] text-outline">info</span> Tindakan ini akan mengabaikan jadwal terdekat.
+            </p>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 w-full z-50 rounded-t-xl bg-surface shadow-[0_-4px_12px_rgba(11,74,117,0.05)] flex justify-around items-center px-xs pb-6 pt-3 md:max-w-md md:left-1/2 md:-translate-x-1/2">
+<!-- Dashboard (Inactive) -->
+<button class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1.5 hover:bg-surface-container-high transition-all rounded-xl">
+<span class="material-symbols-outlined" style="stroke-width: 24px;">dashboard</span>
+<span class="font-label-md text-label-md mt-1">Dashboard</span>
+</button>
+<!-- Water (Inactive) -->
+<button class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1.5 hover:bg-surface-container-high transition-all rounded-xl">
+<span class="material-symbols-outlined" style="stroke-width: 24px;">water_ec</span>
+<span class="font-label-md text-label-md mt-1">Water</span>
+</button>
+<!-- Feeder (Active) -->
+<button class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-xl px-4 py-1.5 scale-105 duration-300 ease-out shadow-sm relative">
+<div class="absolute -top-1 right-2 w-2 h-2 bg-secondary rounded-full border-2 border-primary-container"></div>
+<span class="material-symbols-outlined" style="stroke-width: 24px; font-variation-settings: 'FILL' 1;">set_meal</span>
+<span class="font-label-md text-label-md mt-1 font-bold">Feeder</span>
+</button>
+<!-- Alerts (Inactive) -->
+<button class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1.5 hover:bg-surface-container-high transition-all rounded-xl">
+<span class="material-symbols-outlined" style="stroke-width: 24px;">notifications</span>
+<span class="font-label-md text-label-md mt-1">Alerts</span>
+</button>
+<!-- Analytics (Inactive) -->
+<button class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1.5 hover:bg-surface-container-high transition-all rounded-xl">
+<span class="material-symbols-outlined" style="stroke-width: 24px;">query_stats</span>
+<span class="font-label-md text-label-md mt-1">Analytics</span>
+</button>
+</nav>
+<!-- Simple JS for slider interaction visualization -->
+<script>
+        const slider = document.getElementById('doseSlider');
+        if(slider) {
+            slider.addEventListener('input', function() {
+                const percentage = ((this.value - this.min) / (this.max - this.min)) * 100;
+                const trackFill = this.nextElementSibling.nextElementSibling;
+                if(trackFill) {
+                    trackFill.style.width = percentage + '%';
+                }
+                // Also update the display value
+                const displayElement = this.parentElement.previousElementSibling.querySelector('.font-headline-md');
+                if(displayElement) {
+                    displayElement.innerHTML = `${this.value}<span class="text-body-sm font-normal text-on-surface-variant">g</span>`;
+                }
+            });
+        }
+    </script>
+
+
+</body></html>

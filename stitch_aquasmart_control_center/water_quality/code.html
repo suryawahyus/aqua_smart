@@ -1,0 +1,408 @@
+<!DOCTYPE html><html lang="id"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Kualitas Air - Aquaculture Command</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container": "#e5eeff",
+                        "primary-container": "#0b4a75",
+                        "on-secondary-fixed-variant": "#004f50",
+                        "on-primary-fixed": "#001d33",
+                        "surface-container-high": "#dce9ff",
+                        "on-tertiary": "#ffffff",
+                        "primary-fixed": "#cfe5ff",
+                        "outline-variant": "#c1c7d0",
+                        "on-secondary-container": "#007070",
+                        "secondary": "#006a6a",
+                        "surface-container-low": "#eff4ff",
+                        "on-primary-fixed-variant": "#0b4a75",
+                        "on-tertiary-container": "#eaa765",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary-fixed": "#78f6f5",
+                        "tertiary": "#4a2800",
+                        "secondary-container": "#78f6f5",
+                        "on-error": "#ffffff",
+                        "surface-container-highest": "#d3e4fe",
+                        "surface": "#f8f9ff",
+                        "inverse-primary": "#9acbfd",
+                        "surface-variant": "#d3e4fe",
+                        "on-primary-container": "#89baeb",
+                        "surface-dim": "#cbdbf5",
+                        "secondary-fixed-dim": "#58d9d9",
+                        "error": "#ba1a1a",
+                        "inverse-on-surface": "#eaf1ff",
+                        "tertiary-fixed-dim": "#feb875",
+                        "on-surface-variant": "#42474e",
+                        "surface-tint": "#2e628e",
+                        "on-error-container": "#93000a",
+                        "inverse-surface": "#213145",
+                        "tertiary-fixed": "#ffdcbf",
+                        "on-tertiary-fixed": "#2d1600",
+                        "on-surface": "#0b1c30",
+                        "on-primary": "#ffffff",
+                        "outline": "#72777f",
+                        "primary-fixed-dim": "#9acbfd",
+                        "surface-bright": "#f8f9ff",
+                        "primary": "#003354",
+                        "error-container": "#ffdad6",
+                        "on-background": "#0b1c30",
+                        "tertiary-container": "#6a3b00",
+                        "on-secondary-fixed": "#002020",
+                        "on-secondary": "#ffffff",
+                        "on-tertiary-fixed-variant": "#6a3b00",
+                        "background": "#f8f9ff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "md": "16px",
+                        "container-padding": "20px",
+                        "xl": "32px",
+                        "xs": "8px",
+                        "card-gap": "16px",
+                        "sm": "12px",
+                        "base": "4px",
+                        "lg": "24px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Inter"],
+                        "label-md": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-sm": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "data-display": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "headline-sm": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "data-display": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.03em", "fontWeight": "700"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .sparkline {
+            stroke-dasharray: 1000;
+            stroke-dashoffset: 1000;
+            animation: dash 2s ease-out forwards;
+        }
+        @keyframes dash {
+            to {
+                stroke-dashoffset: 0;
+            }
+        }
+        .toggle-checkbox:checked {
+            right: 0;
+            border-color: #006a6a;
+        }
+        .toggle-checkbox:checked + .toggle-label {
+            background-color: #006a6a;
+        }
+        .toggle-checkbox:checked + .toggle-label:after {
+            transform: translateX(100%);
+            border-color: white;
+        }
+        /* Custom styles for range input to match industrial look */
+        input[type=range] {
+            -webkit-appearance: none;
+            background: transparent;
+        }
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 16px;
+            width: 16px;
+            border-radius: 50%;
+            background: #003354;
+            cursor: pointer;
+            margin-top: -6px;
+            border: 2px solid white;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.3);
+        }
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 4px;
+            cursor: pointer;
+            background: #c1c7d0;
+            border-radius: 2px;
+        }
+        input[type=range]:focus::-webkit-slider-runnable-track {
+            background: #9acbfd;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface font-body-md min-h-screen pb-24 pt-16">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-surface/90 backdrop-blur-md border-b border-outline-variant shadow-sm flex justify-between items-center px-container-padding h-16 w-full">
+<div class="flex items-center gap-sm">
+<div class="w-8 h-8 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center font-headline-sm font-bold">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">person</span>
+</div>
+<span class="font-headline-sm font-bold text-primary tracking-tight">Kualitas Air</span>
+</div>
+<button class="text-primary hover:bg-surface-container-high transition-colors p-2 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">notifications</span>
+</button>
+</header><div class="p-container-padding max-w-7xl mx-auto md:ml-20">
+    <div class="flex items-center gap-sm">
+        <button class="flex items-center justify-between w-full md:w-64 bg-surface-container-low border border-outline-variant px-md py-sm rounded-lg hover:bg-surface-container-high transition-colors text-on-surface">
+            <div class="flex items-center gap-sm">
+                <span class="material-symbols-outlined text-primary">grid_view</span>
+                <span class="font-headline-sm text-base">Kolam Lele 1</span>
+            </div>
+            <span class="material-symbols-outlined">arrow_drop_down</span>
+        </button>
+    </div>
+</div>
+<main class="p-container-padding space-y-lg max-w-7xl mx-auto">
+<!-- Real-time Metrics Section -->
+<section>
+<h2 class="font-headline-sm text-headline-sm text-on-surface mb-md">Real-time Telemetry</h2>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-card-gap">
+<!-- pH Card -->
+<div class="bg-surface-container-lowest rounded-xl p-md border border-outline-variant shadow-[0_4px_12px_rgba(11,74,117,0.05)] relative overflow-hidden">
+<div class="flex justify-between items-start mb-xs">
+<div class="flex items-center gap-xs text-on-surface-variant">
+<span class="material-symbols-outlined text-xl">science</span>
+<span class="font-label-md text-label-md uppercase">pH Level</span>
+</div>
+<span class="inline-flex items-center gap-1 bg-surface-container-low text-primary px-2 py-1 rounded text-xs font-semibold">
+<span class="material-symbols-outlined text-xs">arrow_upward</span> 0.2
+                        </span>
+</div>
+<div class="font-data-display text-data-display text-primary mt-sm">7.4</div>
+<div class="w-full h-1 bg-outline-variant mt-sm rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[74%]"></div>
+</div>
+<div class="flex justify-between text-xs text-outline mt-1 font-body-sm">
+<span class="">Target: 7.0 - 8.0</span>
+<span class="">Optimal</span>
+</div>
+</div>
+<!-- Temp Card -->
+<div class="bg-surface-container-lowest rounded-xl p-md border border-outline-variant shadow-[0_4px_12px_rgba(11,74,117,0.05)] relative overflow-hidden">
+<div class="flex justify-between items-start mb-xs">
+<div class="flex items-center gap-xs text-on-surface-variant">
+<span class="material-symbols-outlined text-xl">device_thermostat</span>
+<span class="font-label-md text-label-md uppercase">Temperature</span>
+</div>
+<span class="inline-flex items-center gap-1 bg-surface-container-low text-secondary px-2 py-1 rounded text-xs font-semibold">
+<span class="material-symbols-outlined text-xs">arrow_downward</span> 0.5
+                        </span>
+</div>
+<div class="font-data-display text-data-display text-primary mt-sm">28.5<span class="text-headline-md font-headline-md text-on-surface-variant ml-1">°C</span></div>
+<div class="w-full h-1 bg-outline-variant mt-sm rounded-full overflow-hidden">
+<div class="h-full bg-secondary w-[65%]"></div>
+</div>
+<div class="flex justify-between text-xs text-outline mt-1 font-body-sm">
+<span class="">Target: 26 - 32</span>
+<span class="">Normal</span>
+</div>
+</div>
+<!-- DO Card -->
+<div class="bg-surface-container-lowest rounded-xl p-md border border-outline-variant shadow-[0_4px_12px_rgba(11,74,117,0.05)] relative overflow-hidden border-l-4 border-l-error">
+<div class="flex justify-between items-start mb-xs">
+<div class="flex items-center gap-xs text-on-surface-variant">
+<span class="material-symbols-outlined text-xl">air</span>
+<span class="font-label-md text-label-md uppercase">Dissolved Oxygen</span>
+</div>
+<span class="inline-flex items-center gap-1 bg-error-container text-on-error-container px-2 py-1 rounded text-xs font-semibold">
+<span class="material-symbols-outlined text-xs">warning</span> Low
+                        </span>
+</div>
+<div class="font-data-display text-data-display text-error mt-sm">4.2<span class="text-headline-md font-headline-md text-on-surface-variant ml-1">mg/L</span></div>
+<div class="w-full h-1 bg-outline-variant mt-sm rounded-full overflow-hidden">
+<div class="h-full bg-error w-[42%]"></div>
+</div>
+<div class="flex justify-between text-xs text-outline mt-1 font-body-sm">
+<span class="">Target: &gt; 5.0</span>
+<span class="text-error font-semibold">Critical</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Trend Chart Section -->
+<section class="bg-surface-container-lowest rounded-xl border border-outline-variant shadow-[0_4px_12px_rgba(11,74,117,0.05)] p-md">
+<div class="flex justify-between items-center mb-md">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">7-Day Analysis</h3>
+<select class="bg-surface-container-low border-none rounded-md text-sm font-label-md text-primary py-1 pl-2 pr-8 focus:ring-1 focus:ring-primary">
+<option>All Metrics</option>
+<option>pH Only</option>
+<option>Temp Only</option>
+<option>DO Only</option>
+</select>
+</div>
+<div class="w-full h-48 relative border-b border-l border-outline-variant">
+<!-- Abstract Chart Representation -->
+<svg class="w-full h-full absolute bottom-0 left-0" preserveAspectRatio="none" viewBox="0 0 100 50">
+<!-- Grid lines -->
+<line stroke="#e5eeff" stroke-width="0.5" x1="0" x2="100" y1="10" y2="10"></line>
+<line stroke="#e5eeff" stroke-width="0.5" x1="0" x2="100" y1="25" y2="25"></line>
+<line stroke="#e5eeff" stroke-width="0.5" x1="0" x2="100" y1="40" y2="40"></line>
+<!-- Temp Line (Teal) -->
+<path class="sparkline" d="M0,25 Q10,20 20,25 T40,22 T60,28 T80,24 T100,26" fill="none" stroke="#006a6a" stroke-width="1.5" vector-effect="non-scaling-stroke"></path>
+<!-- pH Line (Blue) -->
+<path class="sparkline" d="M0,15 Q15,10 30,15 T60,12 T80,18 T100,14" fill="none" stroke="#0b4a75" stroke-width="1.5" vector-effect="non-scaling-stroke"></path>
+<!-- DO Line (Red) -->
+<path class="sparkline" d="M0,40 Q20,35 40,42 T70,38 T90,45 T100,42" fill="none" stroke="#ba1a1a" stroke-width="1.5" vector-effect="non-scaling-stroke"></path>
+</svg>
+<!-- Legend -->
+<div class="absolute top-2 right-2 flex flex-col gap-1 bg-surface/80 p-2 rounded backdrop-blur-sm border border-outline-variant text-xs">
+<div class="flex items-center gap-1"><div class="w-2 h-2 rounded-full bg-primary-container"></div><span class="">pH</span></div>
+<div class="flex items-center gap-1"><div class="w-2 h-2 rounded-full bg-secondary"></div><span class="">Temp</span></div>
+<div class="flex items-center gap-1"><div class="w-2 h-2 rounded-full bg-error"></div><span class="">DO</span></div>
+</div>
+</div>
+<div class="flex justify-between text-xs text-outline mt-2 font-body-sm px-1">
+<span class="">Mon</span><span class="">Tue</span><span class="">Wed</span><span class="">Thu</span><span class="">Fri</span><span class="">Sat</span><span class="">Sun</span>
+</div>
+</section>
+<!-- Threshold Settings Section -->
+<section class="bg-surface-container-lowest rounded-xl border border-outline-variant shadow-[0_4px_12px_rgba(11,74,117,0.05)] overflow-hidden">
+<div class="p-md border-b border-outline-variant bg-surface-container-low/50">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Parameter Thresholds</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Configure automated alert triggers for critical variations.</p>
+</div>
+<div class="p-md space-y-lg">
+<!-- pH Range -->
+<div>
+<div class="flex justify-between items-center mb-sm">
+<label class="font-label-md text-label-md text-on-surface uppercase">pH Range</label>
+<span class="font-body-sm text-primary font-semibold">6.5 - 8.5</span>
+</div>
+<div class="relative pt-1">
+<div class="flex items-center justify-between mb-2">
+<span class="text-xs text-outline">0.0</span>
+<span class="text-xs text-outline">14.0</span>
+</div>
+<input class="w-full absolute top-6 left-0 pointer-events-none" max="140" min="0" style="-webkit-appearance: none; z-index: 2;" type="range" value="65">
+<input class="w-full" max="140" min="0" style="z-index: 1;" type="range" value="85">
+<div class="flex justify-between mt-4 gap-sm">
+<div class="flex-1">
+<label class="text-xs text-outline block mb-1">Min</label>
+<input class="w-full bg-surface border border-outline-variant rounded p-1.5 text-sm text-on-surface text-center" type="number" value="6.5">
+</div>
+<div class="flex-1">
+<label class="text-xs text-outline block mb-1">Max</label>
+<input class="w-full bg-surface border border-outline-variant rounded p-1.5 text-sm text-on-surface text-center" type="number" value="8.5">
+</div>
+</div>
+</div>
+</div>
+<hr class="border-outline-variant">
+<!-- Temp Range -->
+<div>
+<div class="flex justify-between items-center mb-sm">
+<label class="font-label-md text-label-md text-on-surface uppercase">Temperature Range (°C)</label>
+<span class="font-body-sm text-primary font-semibold">25 - 32</span>
+</div>
+<div class="relative pt-1">
+<div class="flex justify-between mt-2 gap-sm">
+<div class="flex-1">
+<label class="text-xs text-outline block mb-1">Min Alert</label>
+<div class="relative">
+<input class="w-full bg-surface border border-outline-variant rounded p-2 pl-8 text-sm text-on-surface" type="number" value="25">
+<span class="material-symbols-outlined absolute left-2 top-2 text-outline text-sm">ac_unit</span>
+</div>
+</div>
+<div class="flex-1">
+<label class="text-xs text-outline block mb-1">Max Alert</label>
+<div class="relative">
+<input class="w-full bg-surface border border-outline-variant rounded p-2 pl-8 text-sm text-on-surface" type="number" value="32">
+<span class="material-symbols-outlined absolute left-2 top-2 text-outline text-sm">local_fire_department</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="p-md bg-surface-container border-t border-outline-variant flex justify-between items-center">
+<div>
+<span class="font-label-md text-label-md text-on-surface block">Notifikasi Otomatis</span>
+<span class="font-body-sm text-xs text-on-surface-variant block mt-1">Send SMS/Push on threshold breach</span>
+</div>
+<!-- Custom Toggle -->
+<div class="relative inline-block w-12 mr-2 align-middle select-none transition duration-200 ease-in">
+<input checked="" class="toggle-checkbox absolute block w-6 h-6 rounded-full bg-white border-4 appearance-none cursor-pointer z-10" id="toggle" name="toggle" type="checkbox">
+<label class="toggle-label block overflow-hidden h-6 rounded-full bg-outline cursor-pointer" for="toggle"></label>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 w-full z-50 rounded-t-xl bg-surface shadow-[0_-4px_12px_rgba(11,74,117,0.05)] flex justify-around items-center w-full px-xs pb-6 pt-3 md:hidden">
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1.5 hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0; stroke-width: 2px;">dashboard</span>
+<span class="font-label-md text-label-md mt-1">Dashboard</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container rounded-xl px-4 py-1.5 scale-105 duration-300 ease-out hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1; stroke-width: 2px;">water_ec</span>
+<span class="font-label-md text-label-md mt-1">Water</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1.5 hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0; stroke-width: 2px;">set_meal</span>
+<span class="font-label-md text-label-md mt-1">Feeder</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1.5 hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0; stroke-width: 2px;">notifications</span>
+<span class="font-label-md text-label-md mt-1">Alerts</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1.5 hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0; stroke-width: 2px;">query_stats</span>
+<span class="font-label-md text-label-md mt-1">Analytics</span>
+</a>
+</nav>
+<!-- Desktop Nav Shell (Hidden on mobile) -->
+<div class="hidden md:flex fixed top-0 left-0 h-full w-20 flex-col items-center py-6 bg-surface border-r border-outline-variant z-40 pt-20">
+<a class="p-3 mb-4 text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-colors" href="#" title="Dashboard">
+<span class="material-symbols-outlined">dashboard</span>
+</a>
+<a class="p-3 mb-4 bg-secondary-container text-on-secondary-container rounded-lg transition-colors" href="#" title="Water Quality">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">water_ec</span>
+</a>
+<a class="p-3 mb-4 text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-colors" href="#" title="Feeder">
+<span class="material-symbols-outlined">set_meal</span>
+</a>
+<a class="p-3 mb-4 text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-colors" href="#" title="Alerts">
+<span class="material-symbols-outlined">notifications</span>
+</a>
+<a class="p-3 mb-4 text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-colors" href="#" title="Analytics">
+<span class="material-symbols-outlined">query_stats</span>
+</a>
+</div>
+<!-- Desktop content adjustment -->
+<style>
+        @media (min-width: 768px) {
+            main {
+                margin-left: 5rem; /* space for desktop side nav */
+                padding-top: 2rem;
+            }
+        }
+    </style>
+
+
+</body></html>
